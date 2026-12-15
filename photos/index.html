@@ -13,6 +13,7 @@
 .photo-lightbox img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(90vh - 9rem); max-height: calc(90dvh - 9rem); object-fit: contain; }
 .photo-lightbox figcaption { max-width: 80ch; margin: 0; color: #fff; font-size: 1rem; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
 .photo-lightbox-close { position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #64748b; border-radius: 50%; background: #1e293b; color: #fff; font: 32px/1 sans-serif; cursor: pointer; }
+.photo-lightbox figcaption a { color: inherit; text-decoration: underline; }
 .photo-lightbox-close:hover { background: #334155; }
 .photo-lightbox-close:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 </style></head><body><header class="site-header">
@@ -28,7 +29,7 @@
 </nav>
 </div>
 </header><main class="inner-page"><h1>Photos</h1><p class="photo-intro">Recent lab moments and achievements. Browse the gallery, 10 photos per page. Click a photo to enlarge.</p><div class="photo-grid" id="photo-gallery">
-<article class="photo-card"><img alt="Il-Youp teaching biosignal analysis at the KOSHIS Fall Workshop" loading="lazy" src="iy_koshis2026.webp"/><div class="photo-caption">2026.12 Il-Youp taught machine learning and deep learning for biosignal analysis at the KOSHIS Fall Workshop.</div></article>
+<article class="photo-card"><img alt="Il-Youp teaching biosignal analysis at the KOSHIS Fall Workshop" loading="lazy" src="iy_koshis2026.webp"/><div class="photo-caption">2026.12 Il-Youp taught <a href="https://ikwak2.github.io/bio_sig_class/">machine learning and deep learning for biosignal analysis</a> at the KOSHIS Fall Workshop.</div></article>
 <article class="photo-card"><img alt="Byeongchan presenting at DCASE 2026" loading="lazy" src="dcase_kim.jpg"/><div class="photo-caption">2026.10 Byeongchan is presenting our work at the DCASE 2026 Workshop, Boston, US.</div></article>
 <article class="photo-card"><img alt="Nahyun presenting her poster at EMNLP Workshop 2026" loading="lazy" src="nh_emnlp.jpg"/><div class="photo-caption">2026.10 Nahyun is doing her poster presentation at EMNLP Workshop 2026, Budapest, Hungary.</div></article>
 <article class="photo-card"><img alt="CAU team award certificate for DCASE 2026 Challenge Task 5" loading="lazy" src="DCASE_1st.jpg"/><div class="photo-caption">2026.10 Our CAU team won first place in Task 5 at the DCASE 2026 Challenge.</div></article>
@@ -120,7 +121,8 @@
     activeImage = image;
     enlargedImage.src = image.currentSrc || image.src;
     enlargedImage.alt = image.alt;
-    caption.textContent = image.closest('.photo-card').querySelector('.photo-caption').textContent;
+    const originalCaption = image.closest('.photo-card').querySelector('.photo-caption');
+    caption.replaceChildren(...originalCaption.cloneNode(true).childNodes);
     previousOverflow = document.body.style.overflow;
     lightbox.showModal();
     document.body.style.overflow = 'hidden';
